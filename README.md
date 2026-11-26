@@ -1,4 +1,4 @@
-# Labster — Lab Instrument Identifier
+# Hamslab — Lab Instrument Identifier
 
 Anteriormente llamado CUAC. La migración conserva los identificadores de
 instalación y las preferencias existentes. Consulta la
