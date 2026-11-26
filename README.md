@@ -9,7 +9,7 @@ un modelo TensorFlow Lite ejecutado completamente en el dispositivo.
 
 ## Paletas en Apariencia
 
-Ajustes → Apariencia permite elegir **Labster original**, **Bruma invernal** u
+Ajustes → Apariencia permite elegir **Hamslab original**, **Bruma invernal** u
 **Océano profundo**, combinadas con Sistema, Claro u Oscuro. La selección se
 guarda localmente. Colores y responsabilidades: [documentación](docs/APARIENCIA.md).
 
