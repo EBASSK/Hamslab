@@ -1,4 +1,7 @@
+import 'l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'providers/language_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'config/theme.dart';
@@ -19,6 +22,8 @@ import 'services/theme_preferences_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  final languageStore = LanguagePreferencesService();
+  final initialLanguage = await languageStore.load();
 
   // La preferencia se lee antes del primer frame para que la aplicación no
   // muestre brevemente un tema distinto al que eligió el usuario.
@@ -32,6 +37,8 @@ Future<void> main() async {
   runApp(
     ProviderScope(
       overrides: [
+        languageStoreProvider.overrideWithValue(languageStore),
+        initialLanguageProvider.overrideWithValue(initialLanguage),
         themePreferencesStoreProvider.overrideWithValue(themePreferences),
         initialThemeModeProvider.overrideWithValue(initialThemeMode),
         paletteStoreProvider.overrideWithValue(palettePreferences),
@@ -42,7 +49,7 @@ Future<void> main() async {
   );
 }
 
-/// Widget raíz de Labster.
+/// Widget raíz de Hamslab.
 ///
 /// Conserva una única instancia del enrutador aunque cambie el tema. Así, una
 /// selección visual no reinicia la navegación ni devuelve al usuario al splash.
@@ -94,7 +101,7 @@ class _MyAppState extends ConsumerState<MyApp> {
             if (imagePath == null || imagePath.isEmpty) {
               return const Scaffold(
                 body: Center(
-                  child: Text('No se encontró la ruta de resultados.'),
+                  child: AppText('No se encontró la ruta de resultados.'),
                 ),
               );
             }
@@ -125,18 +132,18 @@ class _MyAppState extends ConsumerState<MyApp> {
       // Cualquier ruta desconocida termina en una vista recuperable, desde la
       // que el usuario puede volver a ejecutar la inicialización normal.
       errorBuilder: (context, state) => Scaffold(
-        appBar: AppBar(title: const Text('Error')),
+        appBar: AppBar(title: const AppText('Error')),
         body: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               const Icon(Icons.error_outline, size: 64, color: Colors.red),
               const SizedBox(height: 16),
-              Text('Error: ${state.error}'),
+              AppText('Error: ${state.error}'),
               const SizedBox(height: 16),
               ElevatedButton(
                 onPressed: () => context.go('/'),
-                child: const Text('Volver al inicio'),
+                child: const AppText('Volver al inicio'),
               ),
             ],
           ),
@@ -159,6 +166,14 @@ class _MyAppState extends ConsumerState<MyApp> {
     // MaterialApp.router enlaza GoRouter con Material 3 y aplica en tiempo real
     // el modo del sistema, claro u oscuro seleccionado desde Ajustes.
     return MaterialApp.router(
+      locale: Locale(ref.watch(languageProvider)),
+      supportedLocales: const [Locale('es'), Locale('en')],
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
       title: AppConfig.appName,
       theme: AppTheme.forPalette(palette, Brightness.light),
       darkTheme: AppTheme.forPalette(palette, Brightness.dark),

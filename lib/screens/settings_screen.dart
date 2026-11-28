@@ -1,3 +1,4 @@
+import '../l10n/app_localizations.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -8,11 +9,12 @@ import 'package:go_router/go_router.dart';
 import '../config/app_config.dart';
 import '../providers/providers.dart';
 import '../providers/theme_provider.dart';
+import '../providers/language_provider.dart';
 import '../providers/palette_provider.dart';
 import '../config/app_palette.dart';
 import '../widgets/palette_options.dart';
 
-/// Centro de información y configuración de Labster.
+/// Centro de información y configuración de Hamslab.
 ///
 /// Organiza en tarjetas la apariencia, el modelo, permisos, privacidad,
 /// detalles técnicos y licencias. La selección de tema se observa mediante
@@ -56,6 +58,15 @@ class SettingsScreen extends ConsumerWidget {
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(20, 28, 20, 32),
                   children: [
+                    _SettingsCard(
+                      palette: palette,
+                      icon: Icons.language,
+                      title: 'Idioma',
+                      subtitle: ref.watch(languageProvider) == 'en'
+                          ? 'English'
+                          : 'Español',
+                      onTap: () => _showLanguageOptions(context, ref),
+                    ),
                     _SettingsCard(
                       palette: palette,
                       icon: Icons.menu_book_outlined,
@@ -110,7 +121,7 @@ class SettingsScreen extends ConsumerWidget {
                     _SettingsCard(
                       palette: palette,
                       icon: Icons.info_outline,
-                      title: 'Acerca de Labster',
+                      title: 'Acerca de Hamslab',
                       subtitle: 'Versión ${AppConfig.appVersion} · SENA',
                       onTap: () => _showAboutDialog(context),
                     ),
@@ -123,6 +134,42 @@ class SettingsScreen extends ConsumerWidget {
       ),
     );
   }
+
+  /// Cambia solo la presentación y persiste la preferencia antes de cerrar.
+  Future<void> _showLanguageOptions(BuildContext context, WidgetRef ref) =>
+      showDialog<void>(
+          context: context,
+          builder: (dialog) => AlertDialog(
+                title: const AppText('Idioma'),
+                content: Column(mainAxisSize: MainAxisSize.min, children: [
+                  for (final code in ['es', 'en'])
+                    RadioListTile<String>(
+                        key: ValueKey('language-$code'),
+                        title: Text(code == 'es' ? 'Español' : 'English'),
+                        value: code,
+                        groupValue: ref.read(languageProvider),
+                        onChanged: (_) async {
+                          try {
+                            await ref
+                                .read(languageProvider.notifier)
+                                .select(code);
+                            if (dialog.mounted) Navigator.pop(dialog);
+                          } catch (_) {
+                            if (dialog.mounted) {
+                              ScaffoldMessenger.of(dialog).showSnackBar(
+                                  const SnackBar(
+                                      content: AppText(
+                                          'No se pudo guardar el idioma. Inténtalo de nuevo.')));
+                            }
+                          }
+                        }),
+                ]),
+                actions: [
+                  TextButton(
+                      onPressed: () => Navigator.pop(dialog),
+                      child: const AppText('Cancelar'))
+                ],
+              ));
 
   /// Encabezado que vuelve a la ruta anterior o usa cámara como respaldo.
   Widget _buildHeader(BuildContext context, _SettingsPalette palette) {
@@ -138,11 +185,11 @@ class SettingsScreen extends ConsumerWidget {
                 context.go('/camera');
               }
             },
-            tooltip: 'Volver',
+            tooltip: tr(context, 'Volver'),
             icon: Icon(Icons.arrow_back, color: palette.primaryText),
           ),
           const SizedBox(width: 4),
-          Text(
+          AppText(
             'Ajustes',
             style: TextStyle(
               color: palette.primaryText,
@@ -181,7 +228,7 @@ class SettingsScreen extends ConsumerWidget {
                   children: [
                     Padding(
                       padding: const EdgeInsets.fromLTRB(8, 4, 8, 12),
-                      child: Text('Tema de la aplicación',
+                      child: AppText('Tema de la aplicación',
                           style: TextStyle(
                             color: palette.primaryText,
                             fontSize: 20,
@@ -239,7 +286,7 @@ class SettingsScreen extends ConsumerWidget {
       if (!sheetContext.mounted) return;
       ScaffoldMessenger.of(sheetContext).showSnackBar(
         const SnackBar(
-          content: Text('No se pudo guardar la preferencia de tema.'),
+          content: AppText('No se pudo guardar la preferencia de tema.'),
         ),
       );
     }
@@ -284,12 +331,12 @@ class SettingsScreen extends ConsumerWidget {
           color: palette.accent,
           size: 32,
         ),
-        title: Text(
+        title: AppText(
           'Cámara y permisos',
           style: TextStyle(color: palette.primaryText),
         ),
-        content: Text(
-          'LABSTER utiliza la cámara únicamente para capturar el instrumento que '
+        content: AppText(
+          'HAMSLAB utiliza la cámara únicamente para capturar el instrumento que '
           'quieres identificar. Puedes revisar o cambiar el permiso desde los '
           'ajustes del dispositivo.',
           style: TextStyle(color: palette.secondaryText, height: 1.5),
@@ -297,7 +344,7 @@ class SettingsScreen extends ConsumerWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Cancelar'),
+            child: const AppText('Cancelar'),
           ),
           FilledButton(
             onPressed: () async {
@@ -309,11 +356,11 @@ class SettingsScreen extends ConsumerWidget {
               if (!context.mounted || opened) return;
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
-                  content: Text('No se pudieron abrir los ajustes.'),
+                  content: AppText('No se pudieron abrir los ajustes.'),
                 ),
               );
             },
-            child: const Text('Abrir ajustes'),
+            child: const AppText('Abrir ajustes'),
           ),
         ],
       ),
@@ -328,10 +375,10 @@ class SettingsScreen extends ConsumerWidget {
       title: 'Datos y privacidad',
       icon: Icons.shield_outlined,
       children: [
-        Text(
+        AppText(
           'Las imágenes, resultados, favoritos y notas se almacenan '
           'únicamente en este dispositivo. El reconocimiento se ejecuta de '
-          'forma local y LABSTER no envía tus capturas a servidores externos.',
+          'forma local y HAMSLAB no envía tus capturas a servidores externos.',
           style: TextStyle(color: palette.secondaryText, height: 1.55),
         ),
       ],
@@ -370,7 +417,7 @@ class SettingsScreen extends ConsumerWidget {
               alignment: Alignment.centerLeft,
               child: Padding(
                 padding: EdgeInsets.fromLTRB(8, 4, 8, 12),
-                child: Text(
+                child: AppText(
                   'Términos y licencias',
                   style: TextStyle(
                     color: palette.primaryText,
@@ -414,8 +461,8 @@ class SettingsScreen extends ConsumerWidget {
       title: 'Términos de uso',
       icon: Icons.fact_check_outlined,
       children: [
-        Text(
-          'LABSTER es una herramienta educativa de apoyo. Las identificaciones '
+        AppText(
+          'HAMSLAB es una herramienta educativa de apoyo. Las identificaciones '
           'pueden contener errores y deben verificarse visualmente antes de '
           'tomar decisiones de seguridad o manipular material de laboratorio.',
           style: TextStyle(color: palette.secondaryText, height: 1.55),
@@ -441,10 +488,10 @@ class SettingsScreen extends ConsumerWidget {
     final palette = _SettingsPalette.of(context);
     return _showInfoDialog(
       context,
-      title: 'Acerca de LABSTER',
+      title: 'Acerca de HAMSLAB',
       icon: Icons.info_outline,
       children: [
-        Text(
+        AppText(
           AppConfig.appDescription,
           style: TextStyle(color: palette.secondaryText, height: 1.55),
         ),
@@ -469,7 +516,7 @@ class SettingsScreen extends ConsumerWidget {
       builder: (dialogContext) => AlertDialog(
         backgroundColor: palette.panel,
         icon: Icon(icon, color: palette.accent, size: 32),
-        title: Text(
+        title: AppText(
           title,
           style: TextStyle(color: palette.primaryText),
         ),
@@ -483,7 +530,7 @@ class SettingsScreen extends ConsumerWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Cerrar'),
+            child: const AppText('Cerrar'),
           ),
         ],
       ),
@@ -542,7 +589,7 @@ class _SettingsCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      AppText(
                         title,
                         style: TextStyle(
                           color: palette.primaryText,
@@ -551,7 +598,7 @@ class _SettingsCard extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 4),
-                      Text(
+                      AppText(
                         subtitle,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
@@ -595,14 +642,14 @@ class _InfoRow extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
-            child: Text(
+            child: AppText(
               label,
               style: TextStyle(color: palette.secondaryText),
             ),
           ),
           const SizedBox(width: 16),
           Flexible(
-            child: Text(
+            child: AppText(
               value,
               textAlign: TextAlign.end,
               style: TextStyle(
@@ -636,7 +683,7 @@ class _LegalOption extends StatelessWidget {
     return ListTile(
       onTap: onTap,
       leading: Icon(icon, color: palette.accent),
-      title: Text(
+      title: AppText(
         title,
         style: TextStyle(color: palette.primaryText),
       ),
@@ -697,7 +744,7 @@ class _ThemeOption extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                        AppText(
                           title,
                           style: TextStyle(
                             color: selected
@@ -707,7 +754,7 @@ class _ThemeOption extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 2),
-                        Text(
+                        AppText(
                           subtitle,
                           style: TextStyle(
                             color: selected

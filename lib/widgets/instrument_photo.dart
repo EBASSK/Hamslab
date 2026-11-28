@@ -1,3 +1,4 @@
+import '../l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import '../models/educational_instrument.dart';
 
@@ -13,7 +14,7 @@ class InstrumentPhoto extends StatelessWidget {
         padding: EdgeInsets.all(16),
         child: Column(children: [
           Icon(Icons.image_outlined),
-          Text('Fotografía no disponible'),
+          AppText('Fotografía no disponible'),
         ]));
     return Card(
         clipBehavior: Clip.antiAlias,
@@ -25,15 +26,16 @@ class InstrumentPhoto extends StatelessWidget {
                     height: 220,
                     width: double.infinity,
                     fit: BoxFit.contain,
-                    semanticLabel: 'Fotografía de ${instrument.name}',
+                    semanticLabel:
+                        tr(context, 'Fotografía de ${instrument.name}'),
                     errorBuilder: (context, error, stack) => missing),
                 ExpansionTile(
-                    title: const Text('Créditos de la fotografía'),
+                    title: const AppText('Créditos de la fotografía'),
                     children: [
                       Padding(
                           padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                          child: SelectableText(
-                              '${photo.title}\n${photo.author}\n${photo.license}\n${photo.sourceUrl}\n${photo.licenseUrl}\n\nImagen ilustrativa de un modelo de equipo. Miniatura proporcionada por Wikimedia Commons; sin ediciones adicionales.')),
+                          child: SelectableText(tr(context,
+                              '${photo.title}\n${photo.author}\n${photo.license}\n${photo.sourceUrl}\n${photo.licenseUrl}\n\nImagen ilustrativa de un modelo de equipo. Miniatura proporcionada por Wikimedia Commons; sin ediciones adicionales.'))),
                     ]),
               ]));
   }

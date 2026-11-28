@@ -22,6 +22,14 @@ void main() {
     final reopened =
         PalettePreferencesService(directory: () async => directory);
     expect(await reopened.loadPalette(), AppPalette.ocean);
+    // Cada ID nuevo debe sobrevivir a una nueva instancia del almacenamiento.
+    for (final palette in AppPalette.values) {
+      await store.savePalette(palette);
+      expect(
+          await PalettePreferencesService(directory: () async => directory)
+              .loadPalette(),
+          palette);
+    }
     await File('${directory.path}/cuac_palette.txt')
         .writeAsString('desconocida');
     expect(await reopened.loadPalette(), AppPalette.original);
@@ -35,7 +43,8 @@ void main() {
     expect(controller.state, AppPalette.winter);
   });
 
-  for (final palette in [AppPalette.winter, AppPalette.ocean]) {
+  for (final palette
+      in AppPalette.values.where((p) => p != AppPalette.original)) {
     for (final brightness in Brightness.values) {
       test('${palette.id} $brightness mantiene contraste de texto y botones',
           () {
@@ -88,6 +97,15 @@ void main() {
     expect(app.themeMode, ThemeMode.dark);
     expect(identical(app.routerConfig, router), isTrue);
     expect(store.value, AppPalette.ocean);
+    // La última categoría sigue siendo accesible en la hoja desplazable.
+    final crimson = find.byKey(const ValueKey('palette-crimson'));
+    await tester.ensureVisible(crimson);
+    await tester.pumpAndSettle();
+    await tester.tap(crimson);
+    await tester.pumpAndSettle();
+    expect(store.value, AppPalette.crimson);
+    expect(tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode,
+        ThemeMode.dark);
     expect(tester.takeException(), isNull);
   });
 }

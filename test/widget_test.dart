@@ -30,10 +30,10 @@ void main() {
     await tester.pump();
 
     expect(
-        tester.widget<MaterialApp>(find.byType(MaterialApp)).title, 'Labster');
+        tester.widget<MaterialApp>(find.byType(MaterialApp)).title, 'Hamslab');
     expect(find.byKey(const Key('splashLogo')), findsOneWidget);
     expect(find.byKey(const Key('splashProgress')), findsOneWidget);
-    expect(find.text('Labster'), findsNothing);
+    expect(find.text('Hamslab'), findsNothing);
     expect(find.text('Preparando reconocimiento local'), findsNothing);
   });
 
@@ -122,7 +122,7 @@ void main() {
   });
 
   testWidgets(
-      'ajustes adapta sus tarjetas al tema y muestra opciones de Labster',
+      'ajustes adapta sus tarjetas al tema y muestra opciones de Hamslab',
       (tester) async {
     await tester.pumpWidget(
       const ProviderScope(
@@ -139,6 +139,8 @@ void main() {
     expect(find.text('Apariencia'), findsOneWidget);
     expect(find.text('Reconocimiento'), findsOneWidget);
     expect(find.text('Cámara y permisos'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Datos y privacidad'), 200,
+        scrollable: find.byType(Scrollable));
     expect(find.text('Datos y privacidad'), findsOneWidget);
     // El catálogo añade una tarjeta; las opciones inferiores siguen accesibles
     // al desplazarse, sin asumir que todas caben en el primer viewport.
@@ -154,11 +156,11 @@ void main() {
     expect(find.text('Términos y licencias'), findsOneWidget);
 
     await tester.scrollUntilVisible(
-      find.text('Acerca de Labster'),
+      find.text('Acerca de Hamslab'),
       300,
       scrollable: find.byType(Scrollable),
     );
-    expect(find.text('Acerca de Labster'), findsOneWidget);
+    expect(find.text('Acerca de Hamslab'), findsOneWidget);
   });
 
   testWidgets('historial recarga el filtro activo después de marcar favorito',

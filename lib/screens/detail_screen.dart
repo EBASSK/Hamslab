@@ -1,3 +1,4 @@
+import '../l10n/app_localizations.dart';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import '../widgets/scan_instrument_link.dart';
@@ -84,11 +85,11 @@ class _DetailScreenState extends ConsumerState<DetailScreen> {
     // Mientras no exista registro, la misma zona muestra carga o error.
     if (_scan == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Detalles')),
+        appBar: AppBar(title: const AppText('Detalles')),
         body: Center(
           child: _loadError == null
               ? const CircularProgressIndicator()
-              : Text(_loadError!, textAlign: TextAlign.center),
+              : AppText(_loadError!, textAlign: TextAlign.center),
         ),
       );
     }
@@ -97,7 +98,7 @@ class _DetailScreenState extends ConsumerState<DetailScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Detalles del escaneo'),
+        title: const AppText('Detalles del escaneo'),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => context.pop(),
@@ -113,7 +114,7 @@ class _DetailScreenState extends ConsumerState<DetailScreen> {
           PopupMenuButton(
             itemBuilder: (context) => [
               PopupMenuItem(
-                child: const Text('Eliminar'),
+                child: const AppText('Eliminar'),
                 onTap: () => _deleteScan(scan),
               ),
             ],
@@ -143,7 +144,7 @@ class _DetailScreenState extends ConsumerState<DetailScreen> {
 
             // Alternativas del modelo, si fueron guardadas con el escaneo.
             if (scan.top3Predictions.isNotEmpty) ...[
-              Text(
+              AppText(
                 'Otras predicciones',
                 style: Theme.of(context).textTheme.titleMedium,
               ),
@@ -153,7 +154,7 @@ class _DetailScreenState extends ConsumerState<DetailScreen> {
             ],
 
             // Notas editables asociadas al registro local.
-            Text(
+            AppText(
               'Notas',
               style: Theme.of(context).textTheme.titleMedium,
             ),
@@ -162,7 +163,7 @@ class _DetailScreenState extends ConsumerState<DetailScreen> {
               controller: _notesController,
               maxLines: 4,
               decoration: InputDecoration(
-                hintText: 'Agrega notas sobre este escaneo...',
+                hintText: tr(context, 'Agrega notas sobre este escaneo...'),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(AppTheme.radiusMD),
                 ),
@@ -177,7 +178,7 @@ class _DetailScreenState extends ConsumerState<DetailScreen> {
               child: ElevatedButton.icon(
                 onPressed: () => _saveNotes(scan),
                 icon: const Icon(Icons.save),
-                label: const Text('Guardar notas'),
+                label: const AppText('Guardar notas'),
               ),
             ),
 
@@ -220,7 +221,7 @@ class _DetailScreenState extends ConsumerState<DetailScreen> {
                     color: Theme.of(context).colorScheme.outline,
                   ),
                   const SizedBox(height: 8),
-                  Text(
+                  AppText(
                     'Imagen no disponible',
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
@@ -241,7 +242,7 @@ class _DetailScreenState extends ConsumerState<DetailScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
+            AppText(
               'Instrumento detectado',
               style: Theme.of(context).textTheme.bodySmall,
             ),
@@ -253,7 +254,7 @@ class _DetailScreenState extends ConsumerState<DetailScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      AppText(
                         scan.predictedInstrument,
                         style: Theme.of(context).textTheme.headlineSmall,
                       ),
@@ -268,7 +269,7 @@ class _DetailScreenState extends ConsumerState<DetailScreen> {
                           color: colorScheme.surfaceContainerHighest,
                           borderRadius: BorderRadius.circular(4),
                         ),
-                        child: Text(
+                        child: AppText(
                           'Categoría',
                           style:
                               Theme.of(context).textTheme.bodySmall?.copyWith(
@@ -295,7 +296,7 @@ class _DetailScreenState extends ConsumerState<DetailScreen> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text(
+                        AppText(
                           '${scan.confidencePercentage}%',
                           style:
                               Theme.of(context).textTheme.titleLarge?.copyWith(
@@ -303,7 +304,7 @@ class _DetailScreenState extends ConsumerState<DetailScreen> {
                                     fontWeight: FontWeight.bold,
                                   ),
                         ),
-                        Text(
+                        AppText(
                           'Confianza',
                           style:
                               Theme.of(context).textTheme.bodySmall?.copyWith(
@@ -343,12 +344,12 @@ class _DetailScreenState extends ConsumerState<DetailScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  AppText(
                     'Fecha y hora',
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                   const SizedBox(height: 4),
-                  Text(
+                  AppText(
                     formatter.format(scan.timestamp),
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
@@ -383,12 +384,12 @@ class _DetailScreenState extends ConsumerState<DetailScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      AppText(
                         prediction.name,
                         style: Theme.of(context).textTheme.titleSmall,
                       ),
                       const SizedBox(height: 4),
-                      Text(
+                      AppText(
                         prediction.category,
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
@@ -396,7 +397,7 @@ class _DetailScreenState extends ConsumerState<DetailScreen> {
                   ),
                 ),
                 Chip(
-                  label: Text(
+                  label: AppText(
                     '${(prediction.confidence * 100).toStringAsFixed(0)}%',
                   ),
                   backgroundColor: _getConfidenceColor(prediction.confidence)
@@ -416,7 +417,7 @@ class _DetailScreenState extends ConsumerState<DetailScreen> {
 
     return ExpansionTile(
       key: const Key('detailTechnicalInfo'),
-      title: const Text('Información técnica'),
+      title: const AppText('Información técnica'),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppTheme.radiusMD),
         side: BorderSide(color: colorScheme.outlineVariant),
@@ -451,7 +452,7 @@ class _DetailScreenState extends ConsumerState<DetailScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+          AppText(
             label,
             style: Theme.of(context).textTheme.bodySmall,
           ),
@@ -464,7 +465,7 @@ class _DetailScreenState extends ConsumerState<DetailScreen> {
               borderRadius: BorderRadius.circular(4),
             ),
             child: SelectableText(
-              value,
+              tr(context, value),
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ),
@@ -484,7 +485,7 @@ class _DetailScreenState extends ConsumerState<DetailScreen> {
     if (!updated) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('No se pudo actualizar el favorito.'),
+          content: AppText('No se pudo actualizar el favorito.'),
         ),
       );
       return;
@@ -497,7 +498,7 @@ class _DetailScreenState extends ConsumerState<DetailScreen> {
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(
+        content: AppText(
           _isFavorite ? 'Agregado a favoritos' : 'Removido de favoritos',
         ),
       ),
@@ -509,17 +510,17 @@ class _DetailScreenState extends ConsumerState<DetailScreen> {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Eliminar escaneo'),
+        title: const AppText('Eliminar escaneo'),
         content:
-            const Text('¿Estás seguro de que deseas eliminar este escaneo?'),
+            const AppText('¿Estás seguro de que deseas eliminar este escaneo?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancelar'),
+            child: const AppText('Cancelar'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Eliminar',
+            child: const AppText('Eliminar',
                 style: TextStyle(color: AppTheme.errorColor)),
           ),
         ],
@@ -536,14 +537,14 @@ class _DetailScreenState extends ConsumerState<DetailScreen> {
 
       if (!deleted) {
         messenger.showSnackBar(
-          const SnackBar(content: Text('No se pudo eliminar el escaneo.')),
+          const SnackBar(content: AppText('No se pudo eliminar el escaneo.')),
         );
         return;
       }
 
       context.pop();
       messenger.showSnackBar(
-        const SnackBar(content: Text('Escaneo eliminado')),
+        const SnackBar(content: AppText('Escaneo eliminado')),
       );
     }
   }
@@ -556,7 +557,7 @@ class _DetailScreenState extends ConsumerState<DetailScreen> {
     if (mounted) {
       setState(() => _scan = updated);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Notas guardadas')),
+        const SnackBar(content: AppText('Notas guardadas')),
       );
     }
   }

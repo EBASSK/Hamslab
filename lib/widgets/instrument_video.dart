@@ -1,3 +1,4 @@
+import '../l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,8 +17,9 @@ class _InstrumentVideoState extends ConsumerState<InstrumentVideo> {
   bool _opening = false;
   String? _error;
   Uri get _search => Uri.https('www.youtube.com', '/results', {
-        'search_query':
-            '${widget.instrument.name} funcionamiento uso laboratorio'
+        'search_query': AppLocalizations.of(context).language == 'en'
+            ? '${widget.instrument.englishName} laboratory operation use'
+            : '${widget.instrument.name} funcionamiento uso laboratorio'
       });
 
   Future<void> _open(Uri uri) async {
@@ -47,7 +49,7 @@ class _InstrumentVideoState extends ConsumerState<InstrumentVideo> {
           text: (widget.instrument.video?.uri ?? _search).toString()));
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Enlace copiado')));
+          .showSnackBar(const SnackBar(content: AppText('Enlace copiado')));
     } on Object {
       if (mounted) {
         setState(() => _error =
@@ -63,35 +65,36 @@ class _InstrumentVideoState extends ConsumerState<InstrumentVideo> {
     return Padding(
         padding: const EdgeInsets.only(bottom: 20),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Recursos audiovisuales', style: theme.textTheme.titleLarge),
+          AppText('Recursos audiovisuales', style: theme.textTheme.titleLarge),
           const SizedBox(height: 8),
           if (video == null)
-            const Text('Video pendiente de verificación.')
+            const AppText('Video pendiente de verificación.')
           else ...[
-            Text(video.title, style: theme.textTheme.titleMedium),
-            Text('Canal: ${video.channel}'),
-            Text(video.note),
+            AppText(video.title, style: theme.textTheme.titleMedium),
+            AppText('Canal: ${video.channel}'),
+            AppText(video.note),
             const SizedBox(height: 8),
             OutlinedButton.icon(
                 onPressed: _opening ? null : () => _open(video.uri),
                 icon: const Icon(Icons.play_circle_outline),
-                label: const Text('Ver en YouTube')),
+                label: const AppText('Ver en YouTube')),
           ],
-          const Text(
-              'Los videos necesitan internet y se abren fuera de Labster. La ficha sigue disponible sin conexión.'),
+          const AppText(
+              'Los videos necesitan internet y se abren fuera de Hamslab. La ficha sigue disponible sin conexión.'),
           const SizedBox(height: 8),
-          const Text(
+          const AppText(
               'Si el video no está disponible, puedes buscar otra explicación. Los resultados de búsqueda no están verificados.'),
           Wrap(spacing: 8, children: [
             TextButton(
                 onPressed: _opening ? null : () => _open(_search),
-                child: const Text('Buscar en YouTube')),
-            TextButton(onPressed: _copy, child: const Text('Copiar enlace')),
+                child: const AppText('Buscar en YouTube')),
+            TextButton(onPressed: _copy, child: const AppText('Copiar enlace')),
           ]),
           if (_opening)
-            const LinearProgressIndicator(semanticsLabel: 'Abriendo YouTube'),
+            LinearProgressIndicator(
+                semanticsLabel: tr(context, 'Abriendo YouTube')),
           if (_error != null) ...[
-            Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
+            AppText(_error!, style: TextStyle(color: theme.colorScheme.error)),
             SelectableText((video?.uri ?? _search).toString()),
           ],
         ]));

@@ -59,7 +59,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(InstrumentScreen), findsOneWidget);
     expect(find.text('¿Cómo funciona?'), findsOneWidget);
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     expect(find.byType(CatalogScreen), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'inexistente');

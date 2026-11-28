@@ -1,3 +1,4 @@
+import '../l10n/app_localizations.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -134,7 +135,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
     switch (code) {
       case 'CameraAccessDenied':
       case 'CameraAccessDeniedWithoutPrompt':
-        return 'Labster necesita acceso a la cámara para identificar '
+        return 'Hamslab necesita acceso a la cámara para identificar '
             'instrumentos. Concede el permiso en los ajustes del dispositivo.';
       case 'CameraAccessRestricted':
         return 'El acceso a la cámara está restringido en este dispositivo. '
@@ -153,7 +154,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
 
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
-        content: Text('No se pudieron abrir los ajustes del dispositivo.'),
+        content: AppText('No se pudieron abrir los ajustes del dispositivo.'),
       ),
     );
   }
@@ -196,7 +197,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
           loadingDialogIsOpen = false;
         }
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('No se pudo capturar la imagen.')),
+          const SnackBar(content: AppText('No se pudo capturar la imagen.')),
         );
         return;
       }
@@ -219,7 +220,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
       }
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('No se pudo analizar la imagen: $error')),
+          SnackBar(content: AppText('No se pudo analizar la imagen: $error')),
         );
       }
     } finally {
@@ -336,7 +337,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
       return Scaffold(
         backgroundColor: Colors.black,
         appBar: AppBar(
-          title: const Text('Capturar'),
+          title: const AppText('Capturar'),
           backgroundColor: Colors.black,
           foregroundColor: Colors.white,
         ),
@@ -353,7 +354,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
                 ),
               ),
               SizedBox(height: 18),
-              Text(
+              AppText(
                 'Preparando cámara',
                 style: TextStyle(color: Colors.white70),
               ),
@@ -381,7 +382,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
   /// Presenta una recuperación específica para permisos o un reintento general.
   Widget _buildCameraError() {
     return Scaffold(
-      appBar: AppBar(title: const Text('Capturar')),
+      appBar: AppBar(title: const AppText('Capturar')),
       body: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(32),
@@ -396,7 +397,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
               const SizedBox(height: 20),
-              Text(
+              AppText(
                 _isPermissionError
                     ? 'Permiso de cámara requerido'
                     : 'Cámara no disponible',
@@ -404,7 +405,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 10),
-              Text(
+              AppText(
                 _cameraError!,
                 style: Theme.of(context).textTheme.bodyMedium,
                 textAlign: TextAlign.center,
@@ -414,13 +415,13 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
                 FilledButton.icon(
                   onPressed: _openDeviceSettings,
                   icon: const Icon(Icons.settings_outlined),
-                  label: const Text('Abrir ajustes'),
+                  label: const AppText('Abrir ajustes'),
                 )
               else
                 FilledButton.icon(
                   onPressed: _initializeCamera,
                   icon: const Icon(Icons.refresh),
-                  label: const Text('Reintentar'),
+                  label: const AppText('Reintentar'),
                 ),
             ],
           ),
@@ -442,11 +443,11 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
             children: [
               _CameraIconButton(
                 icon: Icons.history_outlined,
-                tooltip: 'Historial',
+                tooltip: tr(context, 'Historial'),
                 onPressed: () => _openRoute('/history'),
               ),
               const Expanded(
-                child: Text(
+                child: AppText(
                   'Escanear instrumento',
                   textAlign: TextAlign.center,
                   style: TextStyle(
@@ -458,12 +459,12 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
               ),
               _CameraIconButton(
                 icon: Icons.settings_outlined,
-                tooltip: 'Ajustes',
+                tooltip: tr(context, 'Ajustes'),
                 onPressed: () => _openRoute('/settings'),
               ),
               _CameraIconButton(
                 icon: Icons.menu_book_outlined,
-                tooltip: 'Catálogo educativo',
+                tooltip: tr(context, 'Catálogo educativo'),
                 onPressed: () => _openRoute('/catalog'),
               ),
             ],
@@ -488,7 +489,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
           ),
           child: const Padding(
             padding: EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-            child: Text(
+            child: AppText(
               'Centra un instrumento dentro del marco',
               textAlign: TextAlign.center,
               style: TextStyle(
@@ -536,7 +537,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
                     ),
                     SizedBox(
                       width: 38,
-                      child: Text(
+                      child: AppText(
                         '${_zoomLevel.toStringAsFixed(1)}x',
                         style: const TextStyle(
                           color: Colors.white,
@@ -557,7 +558,8 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
                     icon: _isFlashOn
                         ? Icons.flash_on_outlined
                         : Icons.flash_off_outlined,
-                    tooltip: _isFlashOn ? 'Desactivar flash' : 'Activar flash',
+                    tooltip: tr(context,
+                        _isFlashOn ? 'Desactivar flash' : 'Activar flash'),
                     onPressed: _toggleFlash,
                     active: _isFlashOn,
                   ),
@@ -630,7 +632,7 @@ class _CameraIconButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return IconButton(
       icon: Icon(icon),
-      tooltip: tooltip,
+      tooltip: tr(context, tooltip),
       color: active ? Colors.black : Colors.white,
       onPressed: onPressed,
       style: IconButton.styleFrom(

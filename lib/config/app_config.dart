@@ -1,4 +1,4 @@
-/// Fuente única de constantes funcionales y metadatos de Labster.
+/// Fuente única de constantes funcionales y metadatos de Hamslab.
 ///
 /// La clase no puede instanciarse: sus valores son estáticos y se consultan
 /// desde servicios, almacenamiento y componentes de interfaz.
@@ -18,7 +18,9 @@ abstract final class AppConfig {
   // Nombre físico y versión del esquema de la base de datos SQLite local.
   // Incrementar `databaseVersion` requiere definir su migración correspondiente.
   static const String databaseName = 'lab_instruments.db';
-  static const int databaseVersion = 2;
+  // Conserva la versión 3 para abrir bases creadas durante el rediseño.
+  // La tabla de descubrimientos, si existe, permanece intacta y sin uso.
+  static const int databaseVersion = 3;
 
   // Límites utilizados al validar y comprimir las fotografías capturadas.
   static const int maxImageSizeBytes = 5 * 1024 * 1024;
@@ -26,7 +28,7 @@ abstract final class AppConfig {
   static const int imageQuality = 85;
 
   // Metadatos mostrados al usuario en títulos y pantallas informativas.
-  static const String appName = 'Labster';
+  static const String appName = 'Hamslab';
   static const String appVersion = '1.0.0';
   static const String appAuthor = 'EBASSK';
   static const String appDescription =

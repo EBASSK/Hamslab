@@ -1,3 +1,4 @@
+import '../l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/educational_instrument.dart';
@@ -13,7 +14,7 @@ class InstrumentScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => Scaffold(
-        appBar: AppBar(title: const Text('Ficha técnica del instrumento')),
+        appBar: AppBar(title: const AppText('Ficha técnica del instrumento')),
         body: ref.watch(catalogProvider).when(
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (error, stack) =>
@@ -22,7 +23,7 @@ class InstrumentScreen extends ConsumerWidget {
                 final matches = items.where((item) => item.id == instrumentId);
                 if (matches.isEmpty) {
                   return const Center(
-                      child: Text('Instrumento no encontrado.'));
+                      child: AppText('Instrumento no encontrado.'));
                 }
                 return _content(context, matches.single);
               },
@@ -34,15 +35,15 @@ class InstrumentScreen extends ConsumerWidget {
     Widget section(String title, String text) => Padding(
         padding: const EdgeInsets.only(bottom: 20),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(title, style: theme.textTheme.titleLarge),
+          AppText(title, style: theme.textTheme.titleLarge),
           const SizedBox(height: 8),
-          SelectableText(text),
+          SelectableText(tr(context, text)),
         ]));
     String bullets(List<String> values) =>
         values.map((text) => '• $text').join('\n\n');
     return ListView(padding: const EdgeInsets.all(20), children: [
-      Text(item.name, style: theme.textTheme.headlineSmall),
-      Text('${item.englishName} · ${item.category}'),
+      AppText(item.name, style: theme.textTheme.headlineSmall),
+      AppText('${item.englishName} · ${item.category}'),
       const SizedBox(height: 16),
       InstrumentPhoto(instrument: item),
       const SizedBox(height: 16),

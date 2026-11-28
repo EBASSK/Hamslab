@@ -1,3 +1,4 @@
+import '../l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -87,10 +88,10 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   /// recurso gráfico empaquetado.
   Widget _buildLogo({double size = 78}) {
     return Semantics(
-      label: 'Labster',
+      label: 'Hamslab',
       image: true,
       child: Image.asset(
-        'assets/imagenes/labster_logo.png',
+        'assets/imagenes/hamslab_logo.png',
         key: const Key('splashLogo'),
         width: size,
         height: size,
@@ -114,7 +115,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   Widget _buildLoadingState() {
     return Semantics(
       key: const ValueKey('loading'),
-      label: 'Labster, cargando',
+      label: tr(context, 'Hamslab, cargando'),
       liveRegion: true,
       child: SizedBox(
         width: 112,
@@ -148,7 +149,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
         children: [
           _buildLogo(size: 82),
           const SizedBox(height: 24),
-          Text(
+          AppText(
             _initializationError!,
             textAlign: TextAlign.center,
             style: const TextStyle(
@@ -165,11 +166,11 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
               side: const BorderSide(color: Colors.white54),
             ),
             icon: const Icon(Icons.refresh),
-            label: const Text('Reintentar'),
+            label: const AppText('Reintentar'),
           ),
           TextButton(
             onPressed: () => context.go('/catalog'),
-            child: const Text('Consultar catálogo sin cámara',
+            child: const AppText('Consultar catálogo sin cámara',
                 style: TextStyle(color: Colors.white)),
           ),
         ],

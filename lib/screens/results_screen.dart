@@ -1,3 +1,4 @@
+import '../l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -51,7 +52,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Resultado'),
+        title: const AppText('Resultado'),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => context.pop(), // Regresa a la cámara anterior.
@@ -80,12 +81,12 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
             color: Theme.of(context).colorScheme.outline,
           ),
           const SizedBox(height: 16),
-          Text(
+          AppText(
             'Sin imagen',
             style: Theme.of(context).textTheme.headlineSmall,
           ),
           const SizedBox(height: 8),
-          Text(
+          AppText(
             'Captura una imagen para ver el resultado',
             style: Theme.of(context).textTheme.bodyMedium,
             textAlign: TextAlign.center,
@@ -94,7 +95,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
           ElevatedButton.icon(
             onPressed: () => context.pop(), // Vuelve a la cámara.
             icon: const Icon(Icons.camera_alt),
-            label: const Text('Capturar'),
+            label: const AppText('Capturar'),
           ),
         ],
       ),
@@ -109,12 +110,12 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
         children: [
           const CircularProgressIndicator(), // Indicador de trabajo en curso.
           const SizedBox(height: 16),
-          Text(
+          AppText(
             'Analizando imagen...',
             style: Theme.of(context).textTheme.titleLarge,
           ),
           const SizedBox(height: 8),
-          Text(
+          AppText(
             'Por favor espera',
             style: Theme.of(context).textTheme.bodyMedium,
           ),
@@ -147,7 +148,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
                 ),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: Text(
+                  child: AppText(
                     'Mejora la captura',
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.w600,
@@ -157,7 +158,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
               ],
             ),
             const SizedBox(height: 12),
-            Text(
+            AppText(
               'El resultado tiene baja confianza. Intenta lo siguiente:',
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: colorScheme.onSurfaceVariant,
@@ -206,7 +207,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
           ),
           const SizedBox(width: 10),
           Expanded(
-            child: Text(
+            child: AppText(
               tip,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: colorScheme.onSurfaceVariant,
@@ -254,7 +255,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
+                            AppText(
                               topPrediction.confidence >=
                                       AppConfig.confidenceThreshold
                                   ? 'Instrumento sugerido'
@@ -262,7 +263,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
                               style: Theme.of(context).textTheme.bodySmall,
                             ),
                             const SizedBox(height: 8),
-                            Text(
+                            AppText(
                               topPrediction.name,
                               style: Theme.of(context).textTheme.displaySmall,
                             ),
@@ -277,7 +278,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
                                 color: colorScheme.surfaceContainerHighest,
                                 borderRadius: BorderRadius.circular(4),
                               ),
-                              child: Text(
+                              child: AppText(
                                 topPrediction.category,
                                 style: Theme.of(context)
                                     .textTheme
@@ -314,7 +315,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Text(
+                                AppText(
                                   '${(topPrediction.confidence * 100).toStringAsFixed(0)}%',
                                   style: Theme.of(context)
                                       .textTheme
@@ -326,7 +327,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
                                         fontWeight: FontWeight.bold,
                                       ),
                                 ),
-                                Text(
+                                AppText(
                                   'Puntuación',
                                   style: Theme.of(context)
                                       .textTheme
@@ -359,7 +360,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
           const SizedBox(height: AppTheme.paddingMD),
 
           // Alternativas restantes dentro de las tres mejores predicciones.
-          Text(
+          AppText(
             'Otras opciones',
             style: Theme.of(context).textTheme.titleMedium,
           ),
@@ -381,12 +382,12 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
+                          AppText(
                             prediction.name,
                             style: Theme.of(context).textTheme.titleSmall,
                           ),
                           const SizedBox(height: 4),
-                          Text(
+                          AppText(
                             prediction.category,
                             style: Theme.of(context).textTheme.bodySmall,
                           ),
@@ -394,7 +395,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
                       ),
                     ),
                     Chip(
-                      label: Text(
+                      label: AppText(
                         '${(prediction.confidence * 100).toStringAsFixed(0)}%',
                       ),
                       backgroundColor:
@@ -411,7 +412,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
 
           // Descripción opcional proporcionada por la información de dominio.
           if (topPrediction.description != null) ...[
-            Text(
+            AppText(
               'Información',
               style: Theme.of(context).textTheme.titleMedium,
             ),
@@ -423,7 +424,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
                 color: colorScheme.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(AppTheme.radiusMD),
               ),
-              child: Text(
+              child: AppText(
                 topPrediction.description ??
                     'Instrumento de laboratorio identificado correctamente.',
                 style: Theme.of(context).textTheme.bodyMedium,
@@ -433,7 +434,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
           ],
 
           // Campo local que se persiste únicamente al pulsar Guardar.
-          Text(
+          AppText(
             'Notas (opcional)',
             style: Theme.of(context).textTheme.titleMedium,
           ),
@@ -442,7 +443,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
             controller: _notesController,
             maxLines: 3,
             decoration: InputDecoration(
-              hintText: 'Agrega notas sobre este escaneo...',
+              hintText: tr(context, 'Agrega notas sobre este escaneo...'),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(AppTheme.radiusMD),
               ),
@@ -457,7 +458,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
               Expanded(
                 child: OutlinedButton.icon(
                   icon: const Icon(Icons.arrow_back),
-                  label: const Text('Nuevo escaneo'),
+                  label: const AppText('Nuevo escaneo'),
                   onPressed: () => context.pop(),
                 ),
               ),
@@ -471,7 +472,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
                       : const Icon(Icons.check),
-                  label: Text(_isSaving ? 'Guardando...' : 'Guardar'),
+                  label: AppText(_isSaving ? 'Guardando...' : 'Guardar'),
                   onPressed: _isSaving ? null : _saveScan,
                 ),
               ),
@@ -495,14 +496,14 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
 
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Guardado en el historial')),
+        const SnackBar(content: AppText('Guardado en el historial')),
       );
       // `go` reemplaza el flujo de captura ya completado por el historial.
       context.go('/history');
     } catch (error) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('No se pudo guardar: $error')),
+        SnackBar(content: AppText('No se pudo guardar: $error')),
       );
     } finally {
       if (mounted) {
@@ -523,14 +524,14 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
             color: Theme.of(context).colorScheme.error,
           ),
           const SizedBox(height: 16),
-          Text(
+          AppText(
             'Error en la predicción',
             style: Theme.of(context).textTheme.headlineSmall,
           ),
           const SizedBox(height: 8),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Text(
+            child: AppText(
               error,
               style: Theme.of(context).textTheme.bodyMedium,
               textAlign: TextAlign.center,
@@ -540,7 +541,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
           ElevatedButton.icon(
             onPressed: () => context.pop(),
             icon: const Icon(Icons.camera_alt),
-            label: const Text('Intentar de nuevo'),
+            label: const AppText('Intentar de nuevo'),
           ),
         ],
       ),

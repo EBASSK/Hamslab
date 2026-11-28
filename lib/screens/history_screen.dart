@@ -1,3 +1,4 @@
+import '../l10n/app_localizations.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -76,16 +77,16 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('¿Eliminar?'),
-        content: const Text('Esta acción no se puede deshacer'),
+        title: const AppText('¿Eliminar?'),
+        content: const AppText('Esta acción no se puede deshacer'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Cancelar'),
+            child: const AppText('Cancelar'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text(
+            child: const AppText(
               'Eliminar',
               style: TextStyle(color: Colors.red),
             ),
@@ -111,7 +112,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
   /// Muestra fallos de escritura sin presentar la operación como completada.
   void _showOperationError(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
+      SnackBar(content: AppText(message)),
     );
   }
 
@@ -177,7 +178,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
       // Este botón vuelve a la cámara sin crear una segunda instancia de ella.
       floatingActionButton: FloatingActionButton(
         onPressed: _startNewScan,
-        tooltip: 'Nuevo escaneo',
+        tooltip: tr(context, 'Nuevo escaneo'),
         child: const Icon(Icons.add),
       ),
     );
@@ -197,12 +198,12 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                 context.go('/camera');
               }
             },
-            tooltip: 'Volver',
+            tooltip: tr(context, 'Volver'),
             icon: Icon(Icons.arrow_back, color: palette.primaryText),
           ),
           const SizedBox(width: 4),
           Expanded(
-            child: Text(
+            child: AppText(
               'Historial',
               style: TextStyle(
                 color: palette.primaryText,
@@ -214,7 +215,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
           ),
           IconButton(
             onPressed: () => unawaited(_loadActiveFilter()),
-            tooltip: 'Actualizar historial',
+            tooltip: tr(context, 'Actualizar historial'),
             icon: Icon(Icons.refresh_rounded, color: palette.secondaryText),
           ),
         ],
@@ -229,7 +230,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+          AppText(
             'Filtrar resultados',
             style: TextStyle(
               color: palette.secondaryText,
@@ -437,7 +438,7 @@ class _HistoryFilterChip extends StatelessWidget {
         size: 18,
         color: selected ? palette.accent : palette.secondaryText,
       ),
-      label: Text(label),
+      label: AppText(label),
       labelStyle: TextStyle(
         color: selected ? palette.primaryText : palette.secondaryText,
         fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
@@ -505,7 +506,7 @@ class _HistoryCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                    AppText(
                       scan.predictedInstrument,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -516,7 +517,7 @@ class _HistoryCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 5),
-                    Text(
+                    AppText(
                       '${scan.getFormattedDate()} · '
                       '${scan.getConfidencePercent()}% de confianza',
                       maxLines: 1,
@@ -532,8 +533,8 @@ class _HistoryCard extends StatelessWidget {
               IconButton(
                 onPressed: onToggleFavorite,
                 tooltip: scan.isFavorite
-                    ? 'Quitar de favoritos'
-                    : 'Agregar a favoritos',
+                    ? tr(context, 'Quitar de favoritos')
+                    : tr(context, 'Agregar a favoritos'),
                 icon: Icon(
                   scan.isFavorite
                       ? Icons.favorite_rounded
@@ -543,7 +544,7 @@ class _HistoryCard extends StatelessWidget {
                 ),
               ),
               PopupMenuButton<_HistoryAction>(
-                tooltip: 'Más opciones',
+                tooltip: tr(context, 'Más opciones'),
                 color: palette.panel,
                 icon: Icon(Icons.more_vert, color: palette.secondaryText),
                 onSelected: (action) {
@@ -556,7 +557,7 @@ class _HistoryCard extends StatelessWidget {
                       children: [
                         Icon(Icons.delete_outline, color: palette.error),
                         const SizedBox(width: 12),
-                        Text(
+                        AppText(
                           'Eliminar',
                           style: TextStyle(color: palette.error),
                         ),
@@ -589,7 +590,7 @@ class _HistoryLoading extends StatelessWidget {
         children: [
           CircularProgressIndicator(color: palette.accent),
           const SizedBox(height: 18),
-          Text(
+          AppText(
             'Cargando historial…',
             style: TextStyle(color: palette.secondaryText),
           ),
@@ -652,7 +653,7 @@ class _HistoryMessage extends StatelessWidget {
                     child: Icon(icon, color: iconColor, size: 29),
                   ),
                   const SizedBox(height: 18),
-                  Text(
+                  AppText(
                     title,
                     textAlign: TextAlign.center,
                     style: TextStyle(
@@ -662,7 +663,7 @@ class _HistoryMessage extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  Text(
+                  AppText(
                     message,
                     textAlign: TextAlign.center,
                     style: TextStyle(
@@ -681,7 +682,7 @@ class _HistoryMessage extends StatelessWidget {
                             ? Icons.refresh_rounded
                             : Icons.grid_view_rounded,
                       ),
-                      label: Text(actionLabel!),
+                      label: AppText(actionLabel!),
                     ),
                   ],
                 ],

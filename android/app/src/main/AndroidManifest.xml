@@ -5,7 +5,7 @@
         android:required="true" />
 
     <application
-        android:label="Labster"
+        android:label="Hamslab"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

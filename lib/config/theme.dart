@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'app_palette.dart';
 
-/// Sistema visual compartido por todas las pantallas de Labster.
+/// Sistema visual compartido por todas las pantallas de Hamslab.
 ///
 /// Centralizar colores, tipografías, espaciados y sombras evita valores aislados
 /// en los widgets y mantiene coherencia entre los modos claro y oscuro.
@@ -176,8 +176,17 @@ class AppTheme {
     final colors = palette.colors;
     final foreground = dark ? colors[4] : colors[0];
     final background = dark ? colors[0] : colors[4];
-    final primary = dark ? colors[3] : colors[1];
     final onPrimary = dark ? colors[0] : colors[4];
+    final candidate = dark ? colors[3] : colors[1];
+    // Algunos tonos pastel son demasiado claros para texto de botón. Elegimos
+    // otro tono de la misma paleta sin alterar los cinco colores proporcionados.
+    final primary = _contrast(candidate, onPrimary) >= 4.5
+        ? candidate
+        : (dark ? colors[4] : colors[0]);
+    final containerCandidate = dark ? colors[1] : colors[3];
+    final container = _contrast(containerCandidate, foreground) >= 4.5
+        ? containerCandidate
+        : background;
     final panel =
         Color.lerp(background, dark ? colors[1] : Colors.white, 0.35)!;
     final scheme = ColorScheme.fromSeed(
@@ -186,11 +195,11 @@ class AppTheme {
     ).copyWith(
       primary: primary,
       onPrimary: onPrimary,
-      primaryContainer: dark ? colors[1] : colors[3],
+      primaryContainer: container,
       onPrimaryContainer: foreground,
       secondary: primary,
       onSecondary: onPrimary,
-      secondaryContainer: dark ? colors[1] : colors[3],
+      secondaryContainer: container,
       onSecondaryContainer: foreground,
       tertiary: primary,
       onTertiary: onPrimary,
@@ -260,6 +269,12 @@ class AppTheme {
         ),
       ),
     );
+  }
+
+  /// Relación WCAG entre dos colores opacos; se utiliza para asignar roles.
+  static double _contrast(Color a, Color b) {
+    final x = a.computeLuminance(), y = b.computeLuminance();
+    return ((x > y ? x : y) + 0.05) / ((x < y ? x : y) + 0.05);
   }
 
   /// Escala tipográfica para superficies claras.

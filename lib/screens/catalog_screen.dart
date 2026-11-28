@@ -1,3 +1,4 @@
+import '../l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -33,7 +34,7 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
   Widget build(BuildContext context) {
     final catalog = ref.watch(catalogProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Catálogo educativo')),
+      appBar: AppBar(title: const AppText('Catálogo educativo')),
       body: catalog.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, stack) =>
@@ -42,12 +43,12 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
           Padding(
               padding: const EdgeInsets.all(16),
               child: Column(children: [
-                const Text(
+                const AppText(
                     'Fichas sin internet de los instrumentos originales y los nuevos. La cámara reconoce actualmente las diez clases originales; el entrenamiento de las nuevas está pendiente.'),
                 const SizedBox(height: 12),
                 TextField(
-                    decoration: const InputDecoration(
-                        labelText: 'Buscar instrumento',
+                    decoration: InputDecoration(
+                        labelText: tr(context, 'Buscar instrumento'),
                         prefixIcon: Icon(Icons.search)),
                     onChanged: (value) =>
                         setState(() => _query = _normalize(value.trim()))),
@@ -60,13 +61,13 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
 
   Widget _buildList(List<EducationalInstrument> items) {
     final filtered = items
-        .where((item) =>
-            _normalize('${item.name} ${item.englishName} ${item.category}')
-                .contains(_query))
+        .where((item) => _normalize(
+                '${item.name} ${item.englishName} ${item.category} ${tr(context, item.category)}')
+            .contains(_query))
         .toList();
     if (filtered.isEmpty) {
       return Center(
-          child: Text(items.isEmpty
+          child: AppText(items.isEmpty
               ? 'El catálogo está vacío.'
               : 'No se encontraron instrumentos.'));
     }
@@ -78,8 +79,8 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
           return Card(
               child: ListTile(
             leading: const Icon(Icons.menu_book_outlined),
-            title: Text(item.name),
-            subtitle: Text(item.category),
+            title: AppText(item.name),
+            subtitle: AppText(item.category),
             trailing: const Icon(Icons.chevron_right),
             onTap: () =>
                 context.push('/catalog/${Uri.encodeComponent(item.id)}'),
@@ -97,8 +98,9 @@ class CatalogError extends StatelessWidget {
       child: Padding(
           padding: const EdgeInsets.all(24),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            const Text('No se pudo cargar el catálogo local.'),
+            const AppText('No se pudo cargar el catálogo local.'),
             const SizedBox(height: 12),
-            OutlinedButton(onPressed: onRetry, child: const Text('Reintentar'))
+            OutlinedButton(
+                onPressed: onRetry, child: const AppText('Reintentar'))
           ])));
 }
